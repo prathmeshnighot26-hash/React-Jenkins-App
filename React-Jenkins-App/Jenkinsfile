@@ -17,18 +17,25 @@ pipeline{
         }
 
          stage('Install dependencies'){
-            steps{
-                sh "cd React-Jenkins-App"
-                sh "sudo npm install" 
-                echo "dependencies installed successfully"
+            steps{ 
+
+                dir('React-Jenkins-App') {
+                  sh "pwd"
+                  sh "npm install"
+                  echo "dependencies installed successfully"  
+                }
+                
+                
             }
 
         } 
         
         stage('Build'){
             steps{
+                dir('React-Jenkins-App'){
                 sh "npm run build"
                 echo "Build completed successfully"
+                }
             }
         
         }
